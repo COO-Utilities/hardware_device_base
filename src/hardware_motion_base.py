@@ -16,7 +16,7 @@ class HardwareMotionBase(HardwareDeviceBase):
 
     Subclasses must implement the following public methods:
         * `close_loop()`: Close the loop for the hardware motion device.
-        * `is_closed_loop()`: Check if the hardware motion device is closed loop.
+        * `is_loop_closed()`: Check if the hardware motion loop is closed.
         * `home()`: Home the hardware motion device.
         * `is_homed()`: Check if the hardware motion device is homed.
         * `get_pos()`: Get the position of the hardware motion device.

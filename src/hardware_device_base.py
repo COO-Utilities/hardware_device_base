@@ -74,7 +74,10 @@ class HardwareDeviceBase(ABC):
                 '%(asctime)s - %(levelname)s - %(message)s')
             console_handler = logging.StreamHandler()
             console_handler.setFormatter(console_formatter)
-            if not self.logger.hasHandlers():
+            # check only this logger's own handlers: hasHandlers() also looks at
+            # ancestors (e.g. a root logger set up by basicConfig or pytest),
+            # which would stop the console and file handlers being added
+            if not self.logger.handlers:
                 self.logger.addHandler(console_handler)
                 # log to file if requested
 
@@ -207,16 +210,21 @@ class HardwareDeviceBase(ABC):
 
     def validate_connection_params(self, *args) -> bool:
         """Validates connection parameters.
-        :param args: Positional arguments for connect method.
+        :param args: Positional arguments for connect method, passed as a single
+            tuple, e.g. ``self.validate_connection_params(args)``.
         """
+        if not args or not isinstance(args[0], (tuple, list)):
+            self.report_error(
+                f"connection parameters must be passed as a tuple or list: {args}")
+            return False
         if len(args[0]) < 2:
-            self.logger.error("connect requires two connection parameters: %s", args)
+            self.report_error(f"connect requires two connection parameters: {args}")
             return False
         if not isinstance(args[0][0], str):
-            self.logger.error("First argument must be a string.")
+            self.report_error("First argument must be a string.")
             return False
         if not isinstance(args[0][1], int):
-            self.logger.error("Second argument must be a integer.")
+            self.report_error("Second argument must be an integer.")
             return False
         return True
 
@@ -236,4 +244,8 @@ class HardwareDeviceBase(ABC):
             self.status = status[0]
             self.status_string = status[1]
         else:
-            self.logger.error("Status must be a tuple of form (int, string).")
+            message = "Status must be a tuple of form (int, string)."
+            if self.logger:
+                self.logger.error(message)
+            else:
+                print(f"ERROR: {message}")

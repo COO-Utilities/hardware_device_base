@@ -1,15 +1,15 @@
 [build-system]
 # Specifies the build system to use. 
-requires = ["setuptools>=42"]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
 # Basic information about your project.
 name = "hardware_device_base"
-version = "0.1.0" 
-dependencies = [
-    "setuptools>=42",
-]
+# Version is taken from the latest git tag (e.g. v1.0.1) by setuptools-scm.
+dynamic = ["version"]
+# No runtime dependencies: the package only uses the standard library.
+dependencies = []
 requires-python = ">=3.7"
 authors = [
   {name = "Don Neill", email = "neill@astro.caltech.edu"}
@@ -48,6 +48,9 @@ dev = [
   "black",
   "flake8"
 ]
+[tool.setuptools_scm]
+# Empty section enables setuptools-scm; the version comes from git tags.
+
 [tool.pytest.ini_options]
   pythonpath = [
       "."
