@@ -10,7 +10,7 @@ name = "hardware_device_base"
 dynamic = ["version"]
 # No runtime dependencies: the package only uses the standard library.
 dependencies = []
-requires-python = ">=3.7"
+requires-python = ">=3.10"
 authors = [
   {name = "Don Neill", email = "neill@astro.caltech.edu"}
 ]
