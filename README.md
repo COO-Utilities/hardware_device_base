@@ -1,4 +1,7 @@
 # Hardware Device Base Classes
+
+[![TeamCity](https://img.shields.io/github/checks-status/COO-Utilities/hardware_device_base/main?label=TeamCity)](http://plum.caltech.edu:8112/buildConfiguration/CooUtilities_hardware_device_base) [![version](https://img.shields.io/github/v/tag/COO-Utilities/hardware_device_base?sort=semver&label=version)](https://github.com/COO-Utilities/hardware_device_base/tags) ![python](https://img.shields.io/badge/python-%E2%89%A53.10-blue) <!-- teamcity-status -->
+
 Base classes for low-level hardware device modules.  The parent base class
 includes logging with an optional console and file logger.  There is a child
 base class for sensor devices and another for motion devices.
